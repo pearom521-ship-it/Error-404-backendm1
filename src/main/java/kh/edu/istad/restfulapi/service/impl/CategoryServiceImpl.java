@@ -12,21 +12,23 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class CategoryServiceImpl implements CategoryService {
+public abstract class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
 
     @Override
-    public void deleteById(UUID id) {
-        Category category = categoryRepository.findById(id)
+    public void deleteById(Integer id) {
+        Category category =  categoryRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Category not found"));
+                        HttpStatus.NOT_FOUND,
+                        "Category not found"
+                ));
         categoryRepository.delete(category);
+        log.info("After delete user: {}",id);
     }
 
     @Override
@@ -56,7 +58,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryResponse getById(UUID id) {
+    public CategoryResponse getById(Integer id) {
         return categoryRepository.findById(id)
                 .map(category -> CategoryResponse.builder()
                         .name(category.getName())

@@ -10,9 +10,13 @@ public interface CategoryService {
 
     void deleteById(UUID id);
 
+    void deleteById(Integer id);
+
     CategoryResponse create(CategoryCreateRequest categoryCreateRequest);
 
     List<CategoryResponse> getAll();
 
     CategoryResponse getById(UUID id);
+
+    CategoryResponse getById(Integer id);
 }

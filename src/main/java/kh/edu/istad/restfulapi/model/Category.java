@@ -21,6 +21,6 @@ public class Category {
     @Column(unique = true, nullable = false, length = 30)
     private String name;
 
-    @Column(unique = true, nullable = false)
+    @Column
     private String icon;
 }

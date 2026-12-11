@@ -10,7 +10,7 @@ import lombok.Setter;
 @Getter
 @NoArgsConstructor
 @Entity
-
+@Table (name = "m1_Customers")
 
 public class Customer {
     @Id

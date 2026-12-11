@@ -11,13 +11,20 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @Entity
+@Table (name = "m1_products")
 public class Products {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
+
+    @Column(unique = true , nullable = false , length = 30)
+    private String code;
+
+    @Column( nullable = false , length = 128)
+    private String name;
 
     @Column(nullable = false)
-    private Integer qty;
+    private Integer quality;
 
     @Column(nullable = false)
     private BigDecimal price;
@@ -26,7 +33,7 @@ public class Products {
     private Boolean isAvailable;
 
     @ManyToOne
-    private Category category;
+    private Category categories;
 
 
 }
